@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kiku-sync1",
+  "main": "api/src/index.ts",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Library", "Account"] },
+    { "tag": "v2", "new_sqlite_classes": ["Limiter"] }
+  ],
+  "triggers": { "crons": ["23 * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kiku-accounts",
+      "migrations_dir": "./migrations","database_id": "523a67bf-f507-4b8b-b1e4-342f1cdb6b17"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "LIBRARY", "class_name": "Library" },
+      { "name": "ACCOUNT", "class_name": "Account" },
+      { "name": "LIMITER", "class_name": "Limiter" }
+    ]
+  },
+  "vars": {
+    "ENVIRONMENT": "prod",
+    "SIGNUP": "open",
+    "SYNC_TOKEN": "Hello",
+    "PUBLIC_API": "HEllo"
+  }
+}

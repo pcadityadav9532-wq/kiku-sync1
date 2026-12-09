@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS blobs (
+  key TEXT NOT NULL,
+  part INTEGER NOT NULL DEFAULT 0,
+  data BLOB NOT NULL,
+  PRIMARY KEY (key, part)
+);
